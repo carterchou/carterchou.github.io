@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warring Estates</title>
+<meta name="description" content="Tap a stronghold and lead the whole army into battle. Capture, build, lay siege, and bring four peoples together under one banner.">
+<meta name="theme-color" content="#0b1e3f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Warring Estates">
+<meta property="og:description" content="Tap a stronghold and lead the whole army into battle. Capture, build, lay siege, and bring four peoples together under one banner.">
+<meta property="og:image" content="https://carterchou.github.io/warringestates/assets/share.jpg">
+<meta property="og:url" content="https://carterchou.github.io/warringestates/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://carterchou.github.io/warringestates/">
+<link rel="alternate" hreflang="en" href="https://carterchou.github.io/warringestates/">
+<link rel="alternate" hreflang="zh-Hant" href="https://carterchou.github.io/warringestates/?lang=tw">
+<link rel="alternate" hreflang="zh-Hans" href="https://carterchou.github.io/warringestates/?lang=cn">
+<link rel="alternate" hreflang="ja" href="https://carterchou.github.io/warringestates/?lang=ja">
+<link rel="alternate" hreflang="ko" href="https://carterchou.github.io/warringestates/?lang=ko">
+<link rel="alternate" hreflang="de" href="https://carterchou.github.io/warringestates/?lang=de">
+<link rel="alternate" hreflang="fr" href="https://carterchou.github.io/warringestates/?lang=fr">
+<link rel="alternate" hreflang="es" href="https://carterchou.github.io/warringestates/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://carterchou.github.io/warringestates/">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" as="image" href="assets/hero.webp">
+<style>
+  /* The five colours of the game (Brawl.uss), and the sky of the banner. */
+  :root{ --base:#1b2437; --text:#f6ead0; --gold:#ffc75e; --mine:#40b2ba; --alert:#f8806a;
+         --sky:#0b1e3f; --ink:#3a281e; --edge:max(clamp(20px,6vw,96px),(100vw - 1200px) / 2); --cut:18px }
+  *{ box-sizing:border-box }
+  html{ -webkit-text-size-adjust:100% }
+  body{ margin:0; background:var(--base); color:var(--text); font-size:18px; line-height:1.7; -webkit-font-smoothing:antialiased;
+        font-family:"Source Sans 3","Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif }
+  :lang(zh-Hant){ font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif }
+  :lang(zh-Hans){ font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif }
+  :lang(ja){ font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif; word-break:auto-phrase }
+  :lang(ko){ font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; word-break:keep-all }
+  img{ display:block; max-width:100%; height:auto }
+  h1,h2,h3,p,ul,figure{ margin:0; padding:0 }
+  h2{ font-weight:300; font-size:clamp(1.75rem,3.6vw,2.9rem); line-height:1.25; text-wrap:balance }
+  h3{ font-weight:600; font-size:1.2rem; line-height:1.4 }
+  a{ color:inherit }
+  :focus-visible{ outline:3px solid var(--gold); outline-offset:3px }
+
+  .hero{ position:relative; background:var(--sky) url(assets/hero.webp) 74% 100% / cover no-repeat;
+         height:clamp(480px,50vw,92vh); padding:clamp(72px,8vw,130px) var(--edge) 0 }
+  .hero h1 img{ width:clamp(260px,36vw,600px); height:auto; margin-left:-1.1% }
+  .hero h1 img.wide{ width:clamp(280px,40vw,680px) }
+  .tagline{ max-width:23em; margin-top:1.4em; font-size:clamp(1.05rem,1.5vw,1.35rem); line-height:1.65; text-wrap:pretty }
+  .soon{ margin-top:1em; color:var(--gold); font-size:clamp(1.05rem,1.5vw,1.3rem); font-weight:600 }
+  .language{ position:absolute; top:24px; left:var(--edge) }
+  .language select{ appearance:none; font:inherit; font-size:1rem; color:var(--text); background:rgb(27 36 55 / .82); border:0; cursor:pointer;
+         padding:.45em 2.3em .45em 1em; clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);
+         background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(-45deg,transparent 50%,var(--gold) 50%);
+         background-size:7px 7px; background-position:calc(100% - 21px) 54%,calc(100% - 14px) 54%; background-repeat:no-repeat }
+  .language select:focus-visible{ outline-offset:-3px }
+  .language option{ color:#1b2437; background:#fff }
+
+  .peoples{ background:var(--sky) }
+  .peoples h2{ padding:clamp(48px,7vw,92px) var(--edge) clamp(26px,3vw,40px) }
+  .worlds{ display:grid; grid-template-columns:repeat(4,1fr) }
+  .worlds li{ position:relative; list-style:none; height:clamp(460px,46vw,680px); background-size:cover; background-position:50% 100%; display:flex; align-items:flex-end }
+  .worlds div{ width:100%; min-height:10.6em; padding:4.2em clamp(16px,2vw,30px) 1.4em; background:linear-gradient(transparent,rgb(11 20 38 / .9) 42%) }
+  .worlds h3{ font-size:1.45rem }
+
+  .troops{ padding:clamp(60px,9vw,130px) var(--edge) }
+  .troops h2,.pair,.modes{ max-width:1200px; margin-inline:auto }
+  .board{ max-width:1200px; margin:34px auto 0; border:34px solid transparent; border-image:url(assets/board.webp) 58 fill / 34px; color:var(--ink);
+          display:grid; grid-template-columns:repeat(6,1fr); padding:10px 4px 14px }
+  .board li{ list-style:none; padding:0 10px; text-align:center; font-size:1rem; line-height:1.5 }
+  .board img{ width:min(100%,170px); aspect-ratio:1; margin:0 auto 6px }
+
+  .shot{ clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut)) }
+  .pair{ display:grid; grid-template-columns:1.35fr 1fr; gap:clamp(28px,5vw,72px); align-items:center; padding:0 var(--edge); max-width:none }
+  .pair.left{ padding-left:0 } .pair.right{ padding-right:0; grid-template-columns:1fr 1.35fr; margin-top:clamp(64px,9vw,130px) }
+  .pair.left .shot{ clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%) }
+  .pair.right .shot{ clip-path:polygon(var(--cut) 0,100% 0,100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut)) }
+  .pair p{ max-width:33em; margin-top:1.1em; text-wrap:pretty }
+  .pair .more{ color:var(--gold) }
+  .pair h3{ margin-top:1.5em } .pair h3 + p{ margin-top:.25em }
+
+  h2{ word-break:keep-all; overflow-wrap:anywhere }
+  .last .soon{ margin-top:.7em }
+  .last{ margin-top:clamp(70px,10vw,140px); background:var(--sky) url(assets/meadow.webp) 50% 78% / cover; min-height:clamp(380px,40vw,560px); display:flex; align-items:flex-start }
+  .last div{ width:100%; padding:clamp(40px,5vw,70px) var(--edge) 7em; background:linear-gradient(rgb(11 30 63 / .86) 45%,transparent) }
+  footer{ background:var(--base); padding:30px var(--edge) 44px; display:flex; flex-wrap:wrap; gap:8px 34px; font-size:1rem }
+  footer a{ text-underline-offset:.25em; text-decoration-color:rgb(246 234 208 / .45) } footer a:hover{ text-decoration-color:var(--gold) }
+  footer span{ margin-right:auto }
+
+  @media (max-width:1000px){
+    .board{ grid-template-columns:repeat(3,1fr); row-gap:26px }
+    .worlds{ grid-template-columns:repeat(2,1fr) } .worlds li{ height:62vw; min-height:380px }
+  }
+  @media (max-width:720px){
+    body{ font-size:17px }
+    .hero{ height:auto; padding-top:84px; padding-bottom:92vw; background-size:auto 104vw; background-position:88% 100%; position:relative; isolation:isolate }
+    .hero::before{ content:""; position:absolute; z-index:-1; left:0; right:0; bottom:76vw; height:30vw; background:linear-gradient(var(--sky) 20%,transparent) }
+    .hero h1 img,.hero h1 img.wide{ width:min(78vw,330px) }
+    .worlds{ grid-template-columns:1fr } .worlds li{ height:auto; min-height:0; padding-top:70vw; background-size:auto 88vw; background-position:50% 0 }
+    .worlds div{ min-height:0; padding-top:18vw; background:linear-gradient(transparent,var(--sky) 17vw) }
+    .board{ grid-template-columns:repeat(2,1fr); border-width:26px; border-image-width:26px; padding:4px 0 8px } .board li{ padding:0 4px }
+    .pair,.pair.right{ grid-template-columns:1fr; padding:0 } .pair > div{ padding:0 var(--edge) }
+    .pair.right .shot{ order:-1 }
+    footer span{ width:100% }
+  }
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <h1><img id="logo" src="assets/logo-en.webp" alt="Warring Estates" width="1135" height="541"></h1>
+  <p class="tagline" data-t="tagline">Tap a stronghold and lead the whole army into battle. Capture, build, lay siege, and bring four peoples together under one banner.</p>
+  <p class="soon" data-t="soon">Coming soon to Google Play</p>
+  <label class="language"><select id="language" aria-label="Language"><option value="en" lang="en">English</option><option value="tw" lang="zh-Hant">繁體中文</option><option value="cn" lang="zh-Hans">简体中文</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="es" lang="es">Español</option></select></label>
+</section>
+
+<section class="peoples">
+  <h2 data-t="peoples">Four peoples, four ways to fight</h2>
+  <ul class="worlds">
+    <li style="background-image:url(assets/meadow.webp)"><div><h3 data-t="human">Humans</h3><p data-t="humanText">Good at a bit of everything</p></div></li>
+    <li style="background-image:url(assets/volcano.webp)"><div><h3 data-t="orc">Orcs</h3><p data-t="orcText">Tough, but their attacks do less damage</p></div></li>
+    <li style="background-image:url(assets/forest.webp)"><div><h3 data-t="elf">Elves</h3><p data-t="elfText">Attack with magic, but have less health</p></div></li>
+    <li style="background-image:url(assets/snow.webp)"><div><h3 data-t="demon">Demons</h3><p data-t="demonText">Few in number, but each one is a fearsome fighter</p></div></li>
+  </ul>
+</section>
+
+<section class="troops">
+  <h2 data-t="troops">Six kinds of troops, each with a talent</h2>
+  <ul class="board">
+    <li><img src="assets/infantry.webp" alt="" width="256" height="256" loading="lazy"><h3 data-t="infantry">Infantry</h3><p data-t="infantryText">Strong in close combat and defence</p></li>
+    <li><img src="assets/archer.webp" alt="" width="256" height="256" loading="lazy"><h3 data-t="archer">Archers</h3><p data-t="archerText">Strong at long range, weaker up close</p></li>
+    <li><img src="assets/cavalry.webp" alt="" width="256" height="256" loading="lazy"><h3 data-t="cavalry">Cavalry</h3><p data-t="cavalryText">The fastest, perfect for surprise attacks</p></li>
+    <li><img src="assets/catapult.webp" alt="" width="256" height="256" loading="lazy"><h3 data-t="siege">Siege engines</h3><p data-t="siegeText">Slow, but they smash through walls</p></li>
+    <li><img src="assets/mage.webp" alt="" width="256" height="256" loading="lazy"><h3 data-t="mage">Mages</h3><p data-t="mageText">Hit a whole crowd of enemies at once</p></li>
+    <li><img src="assets/dragon.webp" alt="" width="256" height="256" loading="lazy"><h3 data-t="dragon">Dragons</h3><p data-t="dragonText">Fly straight over the walls</p></li>
+  </ul>
+</section>
+
+<section class="pair left">
+  <img class="shot" src="assets/wall.webp" alt="" width="1500" height="680" loading="lazy">
+  <div><h2 data-t="story">50 levels, one full campaign</h2><p data-t="storyText">The old king is dead, and his two sons are fighting over the crown. The Orcs seize the moment and cross the border, and the forest of the Elves goes up in flames. You are a young lord on the frontier, and it is up to you to find out who is behind the war.</p><p class="more" data-t="storyMore">Sieges, night raids, rescues, a last stand on the Great Wall: every chapter brings a new challenge.</p></div>
+</section>
+<section class="pair right">
+  <div><h2 data-t="modes">So many ways to play</h2>
+    <h3 data-t="random">Super Random</h3><p data-t="randomText">Mode, map, enemies and special rule are mixed at random, so every battle is a new experience</p>
+    <h3 data-t="single">Single player</h3><p data-t="singleText">Conquest, Team Battle, Hold the Line and Demon King are waiting for you at three difficulty levels. You can play even without a connection</p>
+    <h3 data-t="friends">Play with friends</h3><p data-t="friendsText">Open a room and battle it out with your friends! For 2 to 4 players</p></div>
+  <img class="shot" src="assets/king.webp" alt="" width="1080" height="525" loading="lazy">
+</section>
+
+<section class="last"><div><h2 data-t="closing">The next stronghold is yours to take.</h2><p class="soon" data-t="soon">Coming soon to Google Play</p></div></section>
+</main>
+<footer><span>© 2026 FireCat Studio</span><a href="mailto:firecat870808@gmail.com">firecat870808@gmail.com</a><a href="privacy/" data-page="privacy/" data-t="privacy">Privacy policy</a><a href="delete/" data-page="delete/" data-t="delete">Delete account</a></footer>
+<script>
+function pickLanguage() {
+  var asked = "";
+  try { asked = (new URLSearchParams(location.search).get("lang") || "").toLowerCase(); } catch (e) {}
+  if (/^(tw|zh-(hant|tw|hk|mo))/.test(asked)) return "tw";
+  if (/^(cn|zh)/.test(asked)) return "cn";
+  var short = asked.split("-")[0];
+  return ["ja", "ko", "de", "fr", "es"].indexOf(short) >= 0 ? short : "en";
+}
+(function () {
+  var WORDS = {"en": {"name": "Warring Estates", "tagline": "Tap a stronghold and lead the whole army into battle. Capture, build, lay siege, and bring four peoples together under one banner.", "soon": "Coming soon to Google Play", "language": "Language", "peoples": "Four peoples, four ways to fight", "human": "Humans", "humanText": "Good at a bit of everything", "elf": "Elves", "elfText": "Attack with magic, but have less health", "orc": "Orcs", "orcText": "Tough, but their attacks do less damage", "demon": "Demons", "demonText": "Few in number, but each one is a fearsome fighter", "troops": "Six kinds of troops, each with a talent", "archer": "Archers", "archerText": "Strong at long range, weaker up close", "cavalry": "Cavalry", "cavalryText": "The fastest, perfect for surprise attacks", "infantry": "Infantry", "infantryText": "Strong in close combat and defence", "siege": "Siege engines", "siegeText": "Slow, but they smash through walls", "mage": "Mages", "mageText": "Hit a whole crowd of enemies at once", "dragon": "Dragons", "dragonText": "Fly straight over the walls", "story": "50 levels, one full campaign", "storyText": "The old king is dead, and his two sons are fighting over the crown. The Orcs seize the moment and cross the border, and the forest of the Elves goes up in flames. You are a young lord on the frontier, and it is up to you to find out who is behind the war.", "storyMore": "Sieges, night raids, rescues, a last stand on the Great Wall: every chapter brings a new challenge.", "modes": "So many ways to play", "random": "Super Random", "randomText": "Mode, map, enemies and special rule are mixed at random, so every battle is a new experience", "single": "Single player", "singleText": "Conquest, Team Battle, Hold the Line and Demon King are waiting for you at three difficulty levels. You can play even without a connection", "friends": "Play with friends", "friendsText": "Open a room and battle it out with your friends! For 2 to 4 players", "privacy": "Privacy policy", "delete": "Delete account", "closing": "The next stronghold is yours to take."}, "tw": {"name": "佔國時代", "tagline": "點擊據點，帶領全軍出擊。佔領、經營、攻城，帶領四族走到同一面旗幟之下。", "soon": "即將在 Google Play 推出", "language": "語言", "peoples": "四個種族，四種打法", "human": "人族", "humanText": "各項能力較為平均", "elf": "精靈", "elfText": "使用魔法攻擊，但血量較低", "orc": "獸人", "orcText": "較為厚實，但傷害較低", "demon": "魔族", "demonText": "人數較少，但單體作戰能力很強", "troops": "六種兵種，各有所長", "archer": "弓兵", "archerText": "擅長遠距離攻擊，較不擅長近戰", "cavalry": "騎兵", "cavalryText": "移動最快，適合突襲", "infantry": "步兵", "infantryText": "擅長近戰與防禦", "siege": "攻城車", "siegeText": "走得慢，卻能打破城牆", "mage": "魔法兵", "mageText": "一次攻擊一整片敵人", "dragon": "飛龍", "dragonText": "直接飛過城牆", "story": "50 個關卡，一段完整的戰役", "storyText": "老國王過世，兩位王子爭奪王權；獸人趁亂越過邊界，精靈的森林也燃起大火。身為邊界的年輕領主，你要找出是誰在背後挑起戰爭。", "storyMore": "攻城、夜襲、救援、死守長城，每一章都有新的挑戰。", "modes": "多種玩法體驗", "random": "超級隨機", "randomText": "玩法、地圖、對手和特別規則隨機組合，每一場都是不同的體驗", "single": "單機遊戲", "singleText": "征服、攜手對戰、支援前線、討伐魔王，三種難度等你挑戰。沒有網路的時候也可以打一場", "friends": "好友對戰", "friendsText": "建立房間，與好友一同對戰吧！支援 2 到 4 人", "privacy": "隱私權政策", "delete": "刪除帳號", "closing": "下一座據點，等你佔領。"}, "cn": {"name": "占国时代", "tagline": "点击据点，带领全军出击。占领、经营、攻城，带领四族走到同一面旗帜之下。", "soon": "即将在 Google Play 推出", "language": "语言", "peoples": "四个种族，四种打法", "human": "人族", "humanText": "各项能力较为平均", "elf": "精灵", "elfText": "使用魔法攻击，但血量较低", "orc": "兽人", "orcText": "较为厚实，但伤害较低", "demon": "魔族", "demonText": "人数较少，但单体作战能力很强", "troops": "六种兵种，各有所长", "archer": "弓兵", "archerText": "擅长远距离攻击，较不擅长近战", "cavalry": "骑兵", "cavalryText": "移动最快，适合突袭", "infantry": "步兵", "infantryText": "擅长近战与防御", "siege": "攻城车", "siegeText": "走得慢，却能打破城墙", "mage": "魔法兵", "mageText": "一次攻击一整片敌人", "dragon": "飞龙", "dragonText": "直接飞过城墙", "story": "50 个关卡，一段完整的战役", "storyText": "老国王过世，两位王子争夺王权；兽人趁乱越过边界，精灵的森林也燃起大火。身为边界的年轻领主，你要找出是谁在背后挑起战争。", "storyMore": "攻城、夜袭、救援、死守长城，每一章都有新的挑战。", "modes": "多种玩法体验", "random": "超级随机", "randomText": "玩法、地图、对手和特别规则随机组合，每一场都是不同的体验", "single": "单机游戏", "singleText": "征服、携手对战、支援前线、讨伐魔王，三种难度等你挑战。没有网络的时候也可以打一场", "friends": "好友对战", "friendsText": "建立房间，与好友一同对战吧！支持 2 到 4 人", "privacy": "隐私政策", "delete": "删除账号", "closing": "下一座据点，等你占领。"}, "ja": {"name": "占国時代", "tagline": "拠点をタップして、全軍を率いて出撃！占領、経営、攻城を重ね、四つの種族をひとつの旗のもとへ導こう。", "soon": "Google Play で近日配信", "language": "言語", "peoples": "四つの種族、四つの戦い方", "human": "人間", "humanText": "能力はどれも平均的", "elf": "エルフ", "elfText": "魔法で攻撃するが、体力は低め", "orc": "オーク", "orcText": "頑丈だが、与えるダメージは低め", "demon": "魔族", "demonText": "数は少ないが、一体の戦闘力が高い", "troops": "六つの兵種、それぞれの得意技", "archer": "弓兵", "archerText": "遠距離攻撃が得意。接近戦はやや苦手", "cavalry": "騎兵", "cavalryText": "いちばん速く、奇襲にぴったり", "infantry": "歩兵", "infantryText": "接近戦と防御が得意", "siege": "攻城兵器", "siegeText": "足は遅いが、城壁を打ち破る", "mage": "魔法兵", "mageText": "敵の群れをまとめて攻撃", "dragon": "飛竜", "dragonText": "城壁の上をひとっ飛び", "story": "全 50 ステージ、ひとつの壮大な戦い", "storyText": "老王が亡くなり、二人の王子が王座を争う。その隙にオークが国境を越え、エルフの森にも火の手が上がった。辺境の若き領主よ、戦を仕組んだのは誰なのか、突き止めよう。", "storyMore": "攻城、夜襲、救援、長城の死守。章ごとに新たな挑戦が待っている。", "modes": "遊び方はいろいろ", "random": "超ランダム", "randomText": "モード、マップ、相手、特別ルールがランダムに組み合わさり、毎回ちがう戦いを楽しめる", "single": "ひとりで遊ぶ", "singleText": "征服、タッグ戦、前線支援、魔王討伐。三つの難易度が君の挑戦を待っている。オフラインでも遊べる", "friends": "友だちと対戦", "friendsText": "部屋を作って、友だちと対戦しよう！2～4 人で遊べる", "privacy": "プライバシーポリシー", "delete": "アカウントの削除", "closing": "次の拠点が、君の占領を待っている。"}, "ko": {"name": "점국시대", "tagline": "거점을 눌러 전군을 이끌고 출격하자! 점령하고, 경영하고, 성을 공격하며 네 종족을 하나의 깃발 아래로 이끌자.", "soon": "Google Play 출시 예정", "language": "언어", "peoples": "네 종족, 네 가지 전투 방식", "human": "인간", "humanText": "모든 능력이 고르다", "elf": "엘프", "elfText": "마법으로 공격하지만 체력이 낮다", "orc": "오크", "orcText": "튼튼하지만 피해량이 낮다", "demon": "마족", "demonText": "수는 적지만 하나하나의 전투력이 강하다", "troops": "여섯 병종, 저마다의 특기", "archer": "궁병", "archerText": "원거리 공격에 능하고 근접전은 약한 편", "cavalry": "기병", "cavalryText": "가장 빨라서 기습에 제격", "infantry": "보병", "infantryText": "근접전과 방어에 능하다", "siege": "공성차", "siegeText": "느리지만 성벽을 부순다", "mage": "마법병", "mageText": "적 무리를 한꺼번에 공격한다", "dragon": "비룡", "dragonText": "성벽을 그대로 날아 넘는다", "story": "50개 스테이지, 하나로 이어지는 캠페인", "storyText": "늙은 왕이 세상을 떠나자 두 왕자가 왕위를 다툰다. 오크는 혼란을 틈타 국경을 넘고, 엘프의 숲에도 큰불이 났다. 변경의 젊은 영주여, 누가 이 전쟁을 꾸몄는지 밝혀내자.", "storyMore": "공성, 야습, 구원, 장성 사수까지, 장마다 새로운 도전이 기다린다.", "modes": "다양한 플레이 방식", "random": "슈퍼 랜덤", "randomText": "모드, 지도, 상대, 특별 규칙이 무작위로 섞여 매번 새로운 전투가 펼쳐진다", "single": "혼자 하기", "singleText": "정복, 함께 싸우기, 전선 지원, 마왕 토벌이 세 가지 난이도로 기다린다. 인터넷이 없어도 한판 할 수 있다", "friends": "친구와 대전", "friendsText": "방을 만들고 친구와 함께 싸우자! 2~4명 지원", "privacy": "개인정보 처리방침", "delete": "계정 삭제", "closing": "다음 거점이 당신의 점령을 기다린다."}, "de": {"name": "Warring Estates", "tagline": "Tippe auf einen Stützpunkt und führe die ganze Armee in die Schlacht. Erobere, baue aus, belagere und vereine vier Völker unter einem Banner.", "soon": "Bald bei Google Play", "language": "Sprache", "peoples": "Vier Völker, vier Kampfweisen", "human": "Menschen", "humanText": "In allem recht ausgeglichen", "elf": "Elfen", "elfText": "Greifen mit Magie an, haben aber weniger Leben", "orc": "Orks", "orcText": "Zäh, richten aber weniger Schaden an", "demon": "Dämonen", "demonText": "Wenige, aber jeder Einzelne kämpft bärenstark", "troops": "Sechs Truppenarten, jede mit ihrem Talent", "archer": "Schützen", "archerText": "Stark auf Distanz, schwächer im Nahkampf", "cavalry": "Reiter", "cavalryText": "Am schnellsten, ideal für Überfälle", "infantry": "Fußvolk", "infantryText": "Stark im Nahkampf und in der Abwehr", "siege": "Belagerer", "siegeText": "Langsam, aber sie brechen jede Mauer", "mage": "Magier", "mageText": "Treffen eine ganze Schar Feinde auf einmal", "dragon": "Drachen", "dragonText": "Fliegen einfach über die Mauern", "story": "50 Level, ein großer Feldzug", "storyText": "Der alte König ist tot, und seine beiden Söhne streiten um die Krone. Die Orks nutzen das Chaos und überqueren die Grenze, und der Wald der Elfen steht in Flammen. Du bist ein junger Grenzfürst und musst herausfinden, wer hinter dem Krieg steckt.", "storyMore": "Belagerung, Nachtangriff, Rettung, das letzte Gefecht an der Großen Mauer: Jedes Kapitel bringt neue Herausforderungen.", "modes": "Viele Arten zu spielen", "random": "Superzufall", "randomText": "Modus, Karte, Gegner und Sonderregel werden zufällig gemischt, und jede Schlacht wird anders", "single": "Einzelspieler", "singleText": "Eroberung, Zu zweit, An die Front und Dämonenkönig warten in drei Schwierigkeitsgraden auf dich. Auch ohne Verbindung", "friends": "Mit Freunden", "friendsText": "Erstelle einen Raum und kämpfe mit deinen Freunden! Für 2 bis 4 Spieler", "privacy": "Datenschutzerklärung", "delete": "Konto löschen", "closing": "Der nächste Stützpunkt wartet auf dich."}, "fr": {"name": "Warring Estates", "tagline": "Touche un bastion et mène toute l’armée au combat. Conquiers, bâtis, assiège et réunis quatre peuples sous une même bannière.", "soon": "Bientôt sur Google Play", "language": "Langue", "peoples": "Quatre peuples, quatre façons de combattre", "human": "Humains", "humanText": "Plutôt équilibrés en tout", "elf": "Elfes", "elfText": "Attaquent par magie, mais ont moins de vie", "orc": "Orcs", "orcText": "Solides, mais infligent moins de dégâts", "demon": "Démons", "demonText": "Peu nombreux, mais redoutables un par un", "troops": "Six types de troupes, chacun son talent", "archer": "Archers", "archerText": "Forts à distance, plus faibles au corps à corps", "cavalry": "Cavaliers", "cavalryText": "Les plus rapides, parfaits pour surprendre", "infantry": "Fantassins", "infantryText": "Forts au corps à corps et en défense", "siege": "Engins de siège", "siegeText": "Lents, mais ils brisent les murs", "mage": "Mages", "mageText": "Frappent tout un groupe d’ennemis à la fois", "dragon": "Dragons", "dragonText": "Passent tout droit par-dessus les murs", "story": "50 niveaux, une grande campagne", "storyText": "Le vieux roi est mort et ses deux fils se disputent la couronne. Les Orcs profitent du chaos pour franchir la frontière, et la forêt des Elfes s’embrase. Jeune seigneur de la frontière, à toi de découvrir qui se cache derrière cette guerre.", "storyMore": "Sièges, attaques de nuit, sauvetages, défense acharnée de la Grande Muraille : chaque chapitre apporte un nouveau défi.", "modes": "Plein de façons de jouer", "random": "Super hasard", "randomText": "Mode, carte, adversaires et règle spéciale sont tirés au hasard : chaque bataille est une nouvelle expérience", "single": "Un joueur", "singleText": "Conquête, En équipe, Au front et Roi démon t’attendent en trois niveaux de difficulté. Même sans connexion", "friends": "Entre amis", "friendsText": "Crée un salon et affronte tes amis ! De 2 à 4 joueurs", "privacy": "Politique de confidentialité", "delete": "Supprimer le compte", "closing": "Le prochain bastion n’attend que toi."}, "es": {"name": "Warring Estates", "tagline": "Toca un bastión y lleva a todo el ejército a la batalla. Conquista, construye, asedia y une a cuatro pueblos bajo un mismo estandarte.", "soon": "Muy pronto en Google Play", "language": "Idioma", "peoples": "Cuatro pueblos, cuatro formas de luchar", "human": "Humanos", "humanText": "Bastante equilibrados en todo", "elf": "Elfos", "elfText": "Atacan con magia, pero tienen menos vida", "orc": "Orcos", "orcText": "Resistentes, pero hacen menos daño", "demon": "Demonios", "demonText": "Son pocos, pero cada uno lucha con una fuerza temible", "troops": "Seis tipos de tropas, cada uno con su talento", "archer": "Arqueros", "archerText": "Fuertes a distancia, más débiles de cerca", "cavalry": "Caballería", "cavalryText": "Los más rápidos, ideales para atacar por sorpresa", "infantry": "Infantería", "infantryText": "Fuertes de cerca y en defensa", "siege": "Asedio", "siegeText": "Lento, pero derriba murallas", "mage": "Magos", "mageText": "Golpean a todo un grupo de enemigos a la vez", "dragon": "Dragones", "dragonText": "Pasan volando sobre las murallas", "story": "50 niveles, una gran campaña", "storyText": "El viejo rey ha muerto y sus dos hijos se disputan la corona. Los orcos aprovechan el caos para cruzar la frontera, y el bosque de los elfos arde en llamas. Eres un joven señor de la frontera y debes descubrir quién está detrás de la guerra.", "storyMore": "Asedios, ataques nocturnos, rescates y la defensa a ultranza de la Gran Muralla: cada capítulo trae un nuevo desafío.", "modes": "Muchas formas de jugar", "random": "Superazar", "randomText": "Modo, mapa, rivales y regla especial se combinan al azar: cada batalla es una experiencia distinta", "single": "Un jugador", "singleText": "Conquista, En equipo, Al frente y Rey Demonio te esperan en tres niveles de dificultad. También sin conexión", "friends": "Con amigos", "friendsText": "¡Crea una sala y lucha con tus amigos! De 2 a 4 jugadores", "privacy": "Política de privacidad", "delete": "Eliminar cuenta", "closing": "El próximo bastión te espera."}}, TAGS = {"en": "en", "tw": "zh-Hant", "cn": "zh-Hans", "ja": "ja", "ko": "ko", "de": "de", "fr": "fr", "es": "es"}, LOGOS = { tw: [997, 343], cn: [997, 343], ja: [997, 343], ko: [997, 345] };
+  var code = pickLanguage(), words = WORDS[code];
+  var $ = function (id) { return document.getElementById(id); };
+
+  function show(next) {
+    code = next; words = WORDS[code];
+    document.documentElement.lang = TAGS[code];
+    document.title = words.name;
+    document.querySelector("meta[name=description]").content = words.tagline;
+    document.querySelectorAll("[data-t]").forEach(function (node) { node.textContent = words[node.dataset.t]; });
+    document.querySelectorAll("[data-page]").forEach(function (link) { link.href = link.dataset.page + (code === "en" ? "" : "?lang=" + code); });
+    var logo = $("logo"), size = LOGOS[code] || [1135, 541];
+    logo.src = "assets/logo-" + (LOGOS[code] ? code : "en") + ".webp"; logo.alt = words.name; logo.width = size[0]; logo.height = size[1];
+    logo.classList.toggle("wide", !!LOGOS[code]);
+    $("language").value = code; $("language").setAttribute("aria-label", words.language);
+  }
+  $("language").addEventListener("change", function () {
+    history.replaceState(null, "", this.value === "en" ? location.pathname : "?lang=" + this.value);
+    show(this.value);
+  });
+
+  show(code);
+})();
+</script>
+</body>
+</html>
