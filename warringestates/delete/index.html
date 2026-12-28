@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete your Warring Estates（《佔國時代》） account</title>
+<style>
+  :root{ --ink:#2b2119; --sub:#6f6152; --line:#d8c8a8; --paper:#f3e8d0; --gold:#8a5a10; --box:#ebdcbc }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#f0e5cf; --sub:#a89d8a; --line:#34425e; --paper:#1b2437; --gold:#f2c063; --box:#253048 }
+  }
+  *{ box-sizing:border-box }
+  body{ margin:0; padding:0 20px 96px; background:var(--paper); color:var(--ink); line-height:1.8; font-size:17px;
+        font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC",sans-serif }
+  main{ max-width:46rem; margin:0 auto }
+  nav.langs{ display:flex; gap:1em; padding:22px 0 0; font-size:.92rem }
+  nav.langs a{ color:var(--sub); text-decoration:none; padding:.4em 0; border-bottom:2px solid transparent }
+  nav.langs a[aria-current]{ color:var(--gold); border-bottom-color:var(--gold) }
+  h1{ font-size:1.7rem; line-height:1.4; margin:1.4em 0 .3em; font-weight:600 }
+  h2{ font-size:1.15rem; margin:2.2em 0 .5em; padding-top:.7em; border-top:1px solid var(--line); font-weight:600 }
+  h3{ font-size:1rem; margin:1.6em 0 .35em; font-weight:600 }
+  .meta{ color:var(--sub); font-size:.92rem; margin:0 0 1.6em }
+  ul{ padding-left:1.35em } li{ margin:.35em 0 } a{ color:var(--gold); overflow-wrap:anywhere }
+  .summary{ background:var(--box); border:1px solid var(--line); border-radius:6px; padding:.4em 1.3em 1em; margin:1.6em 0 }
+  .table{ overflow-x:auto } table{ width:100%; border-collapse:collapse; margin:1.1em 0; font-size:.94rem }
+  th,td{ border:1px solid var(--line); padding:.6em .8em; text-align:left; vertical-align:top } th{ background:var(--box) }
+  footer{ margin-top:4em; padding-top:1.4em; border-top:1px solid var(--line); color:var(--sub); font-size:.9rem }
+  [hidden]{ display:none !important }
+  @media (max-width:520px){ body{ font-size:16px } h1{ font-size:1.4rem } }
+</style>
+</head>
+<body>
+<main>
+<nav class="langs" aria-label="Language"><a href="?lang=en" hreflang="en" data-code="en">English</a><a href="?lang=tw" hreflang="zh-Hant" data-code="tw">繁體中文</a></nav>
+<article id="doc-en" lang="en" data-title="Delete your Warring Estates（《佔國時代》） account">
+<h1>Delete your Warring Estates（《佔國時代》） account</h1>
+<h2>In the Game (takes effect at once)</h2>
+<p>Open the Game and choose Settings → Account → Delete account.</p>
+<h2>If you have already uninstalled the Game</h2>
+<p>If you had linked a Google Account, write to <a href="mailto:firecat870808@gmail.com">firecat870808@gmail.com</a> from that account’s email address with the subject “Delete my Warring Estates account”. We will process your request and reply within 30 days.</p>
+<p><strong>What is deleted</strong>: your progress in the online backup, your account number, and the link to your Google Account (including name, email address and profile picture).</p>
+<p><strong>What is kept</strong>: the purchase record in Google Play, which is kept by Google. You can still restore “No ads, ever” after reinstalling the Game.</p>
+</article>
+<article id="doc-tw" lang="zh-Hant" data-title="刪除《佔國時代》帳號" hidden>
+<h1>刪除《佔國時代》帳號</h1>
+<h2>在遊戲內刪除（立即完成）</h2>
+<p>開啟遊戲，選擇「設定 → 帳號 → 刪除帳號」。</p>
+<h2>已經解除安裝</h2>
+<p>若您曾綁定 Google 帳號，請以該帳號之電子郵件地址來信 <a href="mailto:firecat870808@gmail.com">firecat870808@gmail.com</a>，標題註明「刪除佔國時代帳號」。我們將於 30 天內處理並回覆。</p>
+<p><strong>會刪除的資料</strong>：雲端備份之遊戲進度、帳號編號，以及與 Google 帳號之連結（含姓名、電子郵件地址與頭像）。</p>
+<p><strong>會保留的資料</strong>：Google Play 之購買紀錄，由 Google 保存。重新安裝後，仍可恢復「永久沒有廣告」。</p>
+</article>
+<footer>© 2026 FireCat Studio</footer>
+</main>
+<script>
+(function () {
+  var asked = "";
+  try { asked = (new URLSearchParams(location.search).get("lang") || "").toLowerCase(); } catch (e) {}
+  var code = /^(tw|zh|hant)/.test(asked) ? "tw" : "en";
+  document.querySelectorAll("article").forEach(function (doc) { doc.hidden = doc.id !== "doc-" + code; });
+  var shown = document.getElementById("doc-" + code);
+  document.documentElement.lang = shown.lang;
+  document.title = shown.dataset.title;
+  document.querySelectorAll("nav.langs a").forEach(function (link) {
+    if (link.dataset.code === code) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
+  });
+})();
+</script>
+</body>
+</html>
